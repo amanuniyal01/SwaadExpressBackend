@@ -22,6 +22,104 @@ namespace SwaadExpress.DAL.Migrations
 
             NpgsqlModelBuilderExtensions.UseIdentityByDefaultColumns(modelBuilder);
 
+            modelBuilder.Entity("SwaadExpress.Domain.Modal.Entity.RestaurantImagesEntity", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid");
+
+                    b.Property<string>("AltText")
+                        .HasColumnType("text");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("ImageUrl")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("PublicId")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<Guid>("RestaurantId")
+                        .HasColumnType("uuid");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("RestaurantId");
+
+                    b.ToTable("RestaurantImages");
+                });
+
+            modelBuilder.Entity("SwaadExpress.Domain.Modal.Entity.RestaurantsEntity", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid");
+
+                    b.Property<string>("Address")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<decimal>("AverageRating")
+                        .HasColumnType("numeric");
+
+                    b.Property<string>("City")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<TimeOnly?>("ClosesAt")
+                        .HasColumnType("time without time zone");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("CuisineType")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("boolean");
+
+                    b.Property<bool>("IsPureVeg")
+                        .HasColumnType("boolean");
+
+                    b.Property<double?>("Latitude")
+                        .HasColumnType("double precision");
+
+                    b.Property<double?>("Longitude")
+                        .HasColumnType("double precision");
+
+                    b.Property<TimeOnly?>("OpeningAt")
+                        .HasColumnType("time without time zone");
+
+                    b.Property<string>("Pincode")
+                        .HasColumnType("text");
+
+                    b.Property<decimal?>("PriceForTwo")
+                        .HasColumnType("numeric");
+
+                    b.Property<string>("RestaurantHindiName")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("RestaurantName")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("State")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<DateTime>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("Restaurants");
+                });
+
             modelBuilder.Entity("SwaadExpress.Domain.Modal.Entity.RoleEntity", b =>
                 {
                     b.Property<int>("Id")
@@ -170,6 +268,17 @@ namespace SwaadExpress.DAL.Migrations
                     b.ToTable("UserToken", (string)null);
                 });
 
+            modelBuilder.Entity("SwaadExpress.Domain.Modal.Entity.RestaurantImagesEntity", b =>
+                {
+                    b.HasOne("SwaadExpress.Domain.Modal.Entity.RestaurantsEntity", "Restaurant")
+                        .WithMany("RestaurantImages")
+                        .HasForeignKey("RestaurantId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Restaurant");
+                });
+
             modelBuilder.Entity("SwaadExpress.Domain.Modal.Entity.UserEntity", b =>
                 {
                     b.HasOne("SwaadExpress.Domain.Modal.Entity.RoleEntity", "Role")
@@ -190,6 +299,11 @@ namespace SwaadExpress.DAL.Migrations
                         .IsRequired();
 
                     b.Navigation("User");
+                });
+
+            modelBuilder.Entity("SwaadExpress.Domain.Modal.Entity.RestaurantsEntity", b =>
+                {
+                    b.Navigation("RestaurantImages");
                 });
 
             modelBuilder.Entity("SwaadExpress.Domain.Modal.Entity.RoleEntity", b =>
